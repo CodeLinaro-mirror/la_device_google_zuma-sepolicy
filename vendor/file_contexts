@@ -1,6 +1,5 @@
 # Binaries
 /vendor/bin/hw/android\.hardware\.health-service\.zuma                      u:object_r:hal_health_default_exec:s0
-/vendor/bin/hw/android\.hardware\.dumpstate-service\.zuma                   u:object_r:hal_dumpstate_default_exec:s0
 /vendor/bin/hw/android\.hardware\.boot@1\.2-service-zuma                    u:object_r:hal_bootctl_default_exec:s0
 /vendor/bin/hw/android\.hardware\.gxp\.logging@service-gxp-logging          u:object_r:gxp_logging_exec:s0
 /vendor/bin/hw/android\.hardware\.power\.stats-service\.pixel               u:object_r:hal_power_stats_default_exec:s0
@@ -10,12 +9,13 @@
 /vendor/bin/hw/android\.hardware\.usb-service                               u:object_r:hal_usb_impl_exec:s0
 /vendor/bin/hw/android\.hardware\.usb\.gadget-service                       u:object_r:hal_usb_gadget_impl_exec:s0
 /vendor/bin/hw/android\.hardware\.secure_element@1\.2-uicc-service          u:object_r:hal_secure_element_uicc_exec:s0
+/vendor/bin/hw/android\.hardware\.secure_element-service.uicc               u:object_r:hal_secure_element_uicc_exec:s0
 /vendor/bin/hw/android\.hardware\.qorvo\.uwb\.service                       u:object_r:hal_uwb_vendor_default_exec:s0
 /vendor/bin/hw/android\.hardware\.composer\.hwc3-service\.pixel             u:object_r:hal_graphics_composer_default_exec:s0
-/vendor/bin/hw/vendor\.google\.wireless_charger@1\.3-service-vendor         u:object_r:hal_wlc_exec:s0
-/vendor/bin/hw/samsung\.hardware\.media\.c2@1\.2-service                    u:object_r:mediacodec_samsung_exec:s0
 /vendor/bin/hw/google\.hardware\.media\.c2@2\.0-service                     u:object_r:mediacodec_google_exec:s0
 /vendor/bin/dump/dump_wlan\.sh                                              u:object_r:dump_wlan_exec:s0
+/vendor/bin/dump/dump_cma\.sh                                               u:object_r:dump_cma_exec:s0
+/vendor/bin/dump/dump_power\.sh                                             u:object_r:dump_power_exec:s0
 /vendor/bin/rlsservice                                                      u:object_r:rlsservice_exec:s0
 /vendor/bin/tcpdump_logger                                                  u:object_r:tcpdump_logger_exec:s0
 /vendor/bin/storageproxyd                                                   u:object_r:tee_exec:s0
@@ -39,6 +39,7 @@
 /mnt/vendor/persist/camera(/.*)?                                            u:object_r:persist_camera_file:s0
 /mnt/vendor/persist/display(/.*)?                                           u:object_r:persist_display_file:s0
 /mnt/vendor/persist/battery(/.*)?                                           u:object_r:persist_battery_file:s0
+/mnt/vendor/persist/ss(/.*)?                                                u:object_r:persist_ss_file:s0
 
 # Devices
 /dev/bbd_pwrstat                                                            u:object_r:power_stats_device:s0
@@ -61,6 +62,7 @@
 /dev/block/platform/13200000\.ufs/by-name/frp                               u:object_r:frp_block_device:s0
 /dev/block/platform/13200000\.ufs/by-name/gsa_bl1_[ab]                      u:object_r:custom_ab_block_device:s0
 /dev/block/platform/13200000\.ufs/by-name/gsa_[ab]                          u:object_r:custom_ab_block_device:s0
+/dev/block/platform/13200000\.ufs/by-name/gcf_[ab]                          u:object_r:custom_ab_block_device:s0
 /dev/block/platform/13200000\.ufs/by-name/ldfw_[ab]                         u:object_r:custom_ab_block_device:s0
 /dev/block/platform/13200000\.ufs/by-name/metadata                          u:object_r:metadata_block_device:s0
 /dev/block/platform/13200000\.ufs/by-name/mfg_data                          u:object_r:mfg_data_block_device:s0
@@ -69,6 +71,7 @@
 /dev/block/platform/13200000\.ufs/by-name/pvmfw_[ab]                        u:object_r:custom_ab_block_device:s0
 /dev/block/platform/13200000\.ufs/by-name/super                             u:object_r:super_block_device:s0
 /dev/block/platform/13200000\.ufs/by-name/tzsw_[ab]                         u:object_r:custom_ab_block_device:s0
+/dev/block/platform/13200000\.ufs/by-name/trusty_persist                    u:object_r:tee_persist_block_device:s0
 /dev/block/platform/13200000\.ufs/by-name/userdata                          u:object_r:userdata_block_device:s0
 /dev/block/platform/13200000\.ufs/by-name/vbmeta_[ab]                       u:object_r:custom_ab_block_device:s0
 /dev/block/platform/13200000\.ufs/by-name/vbmeta_system_[ab]                u:object_r:custom_ab_block_device:s0
@@ -79,6 +82,7 @@
 /dev/gxp                                                                    u:object_r:gxp_device:s0
 /dev/mali0                                                                  u:object_r:gpu_device:s0
 /dev/goodix_fp                                                              u:object_r:fingerprint_device:s0
+/dev/logbuffer_tcpm                                                         u:object_r:logbuffer_device:s0
 /dev/logbuffer_usbpd                                                        u:object_r:logbuffer_device:s0
 /dev/logbuffer_ssoc                                                         u:object_r:logbuffer_device:s0
 /dev/logbuffer_wireless                                                     u:object_r:logbuffer_device:s0
@@ -95,12 +99,14 @@
 /dev/logbuffer_maxfg_base_monitor                                           u:object_r:logbuffer_device:s0
 /dev/logbuffer_maxfg_flip_monitor                                           u:object_r:logbuffer_device:s0
 /dev/logbuffer_wc68                                                         u:object_r:logbuffer_device:s0
+/dev/logbuffer_bd                                                           u:object_r:logbuffer_device:s0
 /dev/lwis-act-jotnar                                                        u:object_r:lwis_device:s0
 /dev/lwis-act-slenderman                                                    u:object_r:lwis_device:s0
 /dev/lwis-act-slenderman-sandworm                                           u:object_r:lwis_device:s0
 /dev/lwis-act-cornerfolk                                                    u:object_r:lwis_device:s0
 /dev/lwis-act-cornerfolk-dokkaebi                                           u:object_r:lwis_device:s0
 /dev/lwis-act-cornerfolk-oksoko                                             u:object_r:lwis_device:s0
+/dev/lwis-act-cornerfolk-sandworm                                           u:object_r:lwis_device:s0
 /dev/lwis-be-core                                                           u:object_r:lwis_device:s0
 /dev/lwis-csi                                                               u:object_r:lwis_device:s0
 /dev/lwis-dpm                                                               u:object_r:lwis_device:s0
@@ -145,6 +151,7 @@
 /dev/st54spi                                                                u:object_r:st54spi_device:s0
 /dev/trusty-ipc-dev0                                                        u:object_r:tee_device:s0
 /dev/dma_heap/sensor_direct_heap                                            u:object_r:sensor_direct_heap_device:s0
+/dev/dma_heap/faceauth_dsp-secure                                           u:object_r:faceauth_heap_device:s0
 /dev/dma_heap/faceauth_tpu-secure                                           u:object_r:faceauth_heap_device:s0
 /dev/dma_heap/faimg-secure                                                  u:object_r:faceauth_heap_device:s0
 /dev/dma_heap/famodel-secure                                                u:object_r:faceauth_heap_device:s0
@@ -154,5 +161,3 @@
 /dev/dma_heap/vscaler-secure                                                u:object_r:video_secure_heap_device:s0
 /dev/dma_heap/vstream-secure                                                u:object_r:video_secure_heap_device:s0
 
-# Data
-/data/vendor/camera(/.*)?                                                   u:object_r:vendor_camera_data_file:s0

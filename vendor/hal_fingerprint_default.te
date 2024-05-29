@@ -21,8 +21,8 @@ allow hal_fingerprint_default block_device:dir search;
 # Allow fingerprint to access fwk_sensor_hwservice
 allow hal_fingerprint_default fwk_sensor_hwservice:hwservice_manager find;
 
-# Allow fingerprint to read sysfs_display
-allow hal_fingerprint_default sysfs_display:file r_file_perms;
+# Allow fingerprint to access sysfs_display
+allow hal_fingerprint_default sysfs_display:file rw_file_perms;
 
 # Allow fingerprint to access trusty sysfs
 allow hal_fingerprint_default sysfs_trusty:file rw_file_perms;
@@ -33,3 +33,17 @@ binder_call(hal_fingerprint_default, hal_graphics_composer_default)
 
 # allow fingerprint to access thermal hal
 hal_client_domain(hal_fingerprint_default, hal_thermal);
+
+# allow fingerprint to read sysfs_leds
+allow hal_fingerprint_default sysfs_leds:file r_file_perms;
+allow hal_fingerprint_default sysfs_leds:dir r_dir_perms;
+
+# Allow fingerprint to access sysfs_aoc_udfps
+allow hal_fingerprint_default sysfs_aoc:dir search;
+allow hal_fingerprint_default sysfs_aoc_udfps:file rw_file_perms;
+
+# Allow fingerprint to read nsp file
+allow hal_fingerprint_default modem_efs_image_file:dir search;
+allow hal_fingerprint_default persist_file:dir search;
+allow hal_fingerprint_default persist_ss_file:dir search;
+allow hal_fingerprint_default persist_ss_file:file r_file_perms;
